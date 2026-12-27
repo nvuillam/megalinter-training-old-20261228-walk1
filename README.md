@@ -22,6 +22,12 @@ should review each of them. It won the internal 48-hour hackathon.
 cd api && python -m patchwork.app octo/demo
 ```
 
+Add a number to choose how many reviewers to suggest (3 by default):
+
+```sh
+cd api && python -m patchwork.app octo/demo 5
+```
+
 The API will recieve the repository name and return the suggested reviewrs.
 
 The design notes are in the [hackathon wiki](https://github.com/oxsecurity/patchwork-hackathon-notes/wiki).

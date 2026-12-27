@@ -7,14 +7,16 @@ from .db import find_pull_requests
 from .scoring import suggest_reviewers
 
 
-def handle_request(repo, author=None):
+def handle_request(repo, author=None, count=3):
     if author == None:
         author = "unknown"
     pulls = find_pull_requests(repo)
-    return json.dumps({"repo": repo, "suggestions": suggest_reviewers(pulls, author)})
+    suggestions = suggest_reviewers(pulls, author, count)
+    return json.dumps({"repo": repo, "suggestions": suggestions})
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        sys.exit("Usage: python -m patchwork.app <owner/repository>")
-    print(handle_request(sys.argv[1]))
+    args = sys.argv[1:]
+    if len(args) not in (1, 2) or not all(a.isdecimal() for a in args[1:]):
+        sys.exit("Usage: python -m patchwork.app <owner/repository> [count]")
+    print(handle_request(args[0], count=int(args[1]) if args[1:] else 3))
