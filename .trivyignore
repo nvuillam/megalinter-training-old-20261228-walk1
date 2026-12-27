@@ -1,0 +1,2 @@
+# False positive: no HEALTHCHECK in api/Dockerfile. The app is a command that prints and exits, not a server
+DS-0026

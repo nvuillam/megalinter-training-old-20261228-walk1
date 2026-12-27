@@ -1,0 +1,6 @@
+---
+# False positive: assert is how pytest tests are written, and tests never run with python -O.
+# B101 still applies everywhere else
+assert_used:
+  skips:
+    - "*/tests/test_*.py"
