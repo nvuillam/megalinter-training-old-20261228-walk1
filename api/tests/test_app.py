@@ -1,15 +1,11 @@
-import subprocess
+import runpy
 import sys
-from pathlib import Path
+
+import pytest
 
 
-def test_missing_repository_prints_the_usage():
-    result = subprocess.run(
-        [sys.executable, "-m", "patchwork.app"],
-        cwd=Path(__file__).parents[1],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    assert result.returncode == 1
-    assert "Usage:" in result.stderr
+def test_missing_repository_prints_the_usage(monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["patchwork.app"])
+
+    with pytest.raises(SystemExit, match="Usage:"):
+        runpy.run_module("patchwork.app", run_name="__main__")
