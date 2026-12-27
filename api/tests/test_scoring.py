@@ -1,4 +1,4 @@
-from patchwork.scoring import suggest_reviewers
+from patchwork.scoring import review_label, suggest_reviewers
 
 
 def test_author_is_never_suggested():
@@ -9,3 +9,7 @@ def test_author_is_never_suggested():
 def test_at_most_three_reviewers():
     pulls = [(n, "Change", name) for n, name in enumerate(["a", "b", "c", "d", "e"])]
     assert len(suggest_reviewers(pulls, "z")) <= 3
+
+
+def test_review_label_shows_the_count():
+    assert review_label(3) == "Reviews: 3"
