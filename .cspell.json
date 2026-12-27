@@ -14,6 +14,7 @@
   "noConfigSearch": true,
   "words": [
     "artipacked",
+    "docstrings",
     "hackathon",
     "healthcheck",
     "isort",
@@ -26,6 +27,7 @@
     "oxsecurity",
     "pipx",
     "pycache",
+    "pylint",
     "pyrightconfig",
     "pytest",
     "pythonpath",
