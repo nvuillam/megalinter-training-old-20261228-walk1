@@ -1,0 +1,16 @@
+# False positives: certifi and idna are not pinned in requirements.txt. osv-scanner picks old versions
+# that pip does not install (pip takes the latest ones, which are fixed). Only these versions are
+# ignored: any other vulnerable version is still reported
+[[PackageOverrides]]
+name = "certifi"
+version = "2026.7.22"
+ecosystem = "PyPI"
+vulnerability.ignore = true
+reason = "Resolved by the scanner only, pip installs a fixed version"
+
+[[PackageOverrides]]
+name = "idna"
+version = "3.9.0"
+ecosystem = "PyPI"
+vulnerability.ignore = true
+reason = "Resolved by the scanner only, pip installs a fixed version"

@@ -1,4 +1,5 @@
 {
+  "description": "words holds correct terms cspell does not know: tool and linter names, Python and project vocabulary. Typos are fixed, never added",
   "ignorePaths": [
     "**/node_modules/**",
     "**/vscode-extension/**",
@@ -13,12 +14,25 @@
   "noConfigSearch": true,
   "words": [
     "artipacked",
+    "hackathon",
+    "isort",
     "jscpd",
+    "jsonlint",
+    "kubeconform",
     "megalinter",
     "nocasematch",
+    "octo",
     "oxsecurity",
+    "pipx",
+    "pycache",
+    "pytest",
+    "pythonpath",
+    "shellcheck",
+    "shfmt",
     "shopt",
     "skipfix",
+    "sqlfluff",
+    "tflint",
     "stefanzweifel",
     "venv",
     "zizmor"
