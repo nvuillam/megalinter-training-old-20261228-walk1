@@ -33,6 +33,10 @@ DISABLE_LINTERS:
 
 SHOW_ELAPSED_TIME: true
 
+# Generated (web/dist) and vendored (web/vendor) code that we do not maintain. No linter reads it, security scanners
+# included
+FILTER_REGEX_EXCLUDE: '(web/dist/|web/vendor/)'
+
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
 
