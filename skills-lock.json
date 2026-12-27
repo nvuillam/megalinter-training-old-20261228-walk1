@@ -1,0 +1,37 @@
+{
+  "skills": {
+    "megalinter": {
+      "commit": "c90bebc6a44a57f0b50bc010bb5c60d70bbfe6c5",
+      "computedHash": "50ceec0111712d0b055f38a511571fb3d619935e528af3eebcb64aaf4ffe626b",
+      "installMode": "copy",
+      "skillPath": "skills/megalinter/SKILL.md",
+      "source": "oxsecurity/megalinter",
+      "sourceType": "github"
+    },
+    "megalinter-check": {
+      "commit": "c90bebc6a44a57f0b50bc010bb5c60d70bbfe6c5",
+      "computedHash": "b21a223bee7cd7dd7b2345bf23289d422685b289b312142273d8c66822e891ca",
+      "installMode": "copy",
+      "skillPath": "skills/megalinter-check/SKILL.md",
+      "source": "oxsecurity/megalinter",
+      "sourceType": "github"
+    },
+    "megalinter-fix": {
+      "commit": "c90bebc6a44a57f0b50bc010bb5c60d70bbfe6c5",
+      "computedHash": "00c1312b9b6902c603d319b165a369d206cc4d6c06b315cb57f50d387ebacd1b",
+      "installMode": "copy",
+      "skillPath": "skills/megalinter-fix/SKILL.md",
+      "source": "oxsecurity/megalinter",
+      "sourceType": "github"
+    },
+    "megalinter-setup": {
+      "commit": "c90bebc6a44a57f0b50bc010bb5c60d70bbfe6c5",
+      "computedHash": "938a9c31629434e487a05ae5e72f7f89a44ff042d446485d7c9b37443fc8d64e",
+      "installMode": "copy",
+      "skillPath": "skills/megalinter-setup/SKILL.md",
+      "source": "oxsecurity/megalinter",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
