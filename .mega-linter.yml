@@ -76,3 +76,11 @@ TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 today: unused refreshSeconds in
 # lychee checks external websites: its result changes without any code change, it reports without blocking
 DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE
+
+# The MegaLinter skills and sub-agents are copies of oxsecurity/megalinter (see skills-lock.json): their spelling,
+# duplication and Markdown style are not ours to fix. The other linters, security scanners included, still read them.
+# The hashes of skills-lock.json are excluded from devskim in .devskim.json
+SPELL_CSPELL_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/skills/)'
+COPYPASTE_JSCPD_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/skills/)'
+MARKDOWN_MARKDOWNLINT_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/skills/)'
+MARKDOWN_MARKDOWN_TABLE_FORMATTER_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/skills/)'
