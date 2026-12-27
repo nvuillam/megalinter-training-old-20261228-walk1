@@ -60,3 +60,6 @@ NATIVE_LINTERS:
   - TYPESCRIPT_ES
   - YAML_PRETTIER
   - YAML_YAMLLINT
+
+# pyrightconfig.json: "patchwork.scoring could not be resolved" is a false positive, the tests run with api/ on the
+# Python path. The reason is here because JSON_JSONLINT refuses comments

@@ -1,4 +1,0 @@
-# Tool settings only: this file does not declare a Python package
-[tool.pyright]
-# False positive "patchwork.scoring could not be resolved": the tests run with api/ on the Python path
-extraPaths = ["api"]

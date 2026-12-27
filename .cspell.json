@@ -25,6 +25,7 @@
     "oxsecurity",
     "pipx",
     "pycache",
+    "pyrightconfig",
     "pytest",
     "pythonpath",
     "shellcheck",
