@@ -348,11 +348,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-2-choose-what-runs-on-your-machine.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-2-choose-what-runs-on-your-machine.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -592,6 +592,8 @@
         "runner_options": [
           "--install-hooks",
           "--approve-repo",
+          "--always-approve-repo",
+          "--revoke-repo",
           "--native"
         ],
         "skills": [
@@ -610,11 +612,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-8-git-hooks-with-native-mode.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -819,11 +821,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-2-tune-the-setup/2-13-capstone-a-new-language.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -860,11 +862,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-1-one-configuration-for-every-repository.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -1023,11 +1025,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-5-pre-and-post-commands.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-5-pre-and-post-commands.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -1063,11 +1065,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-6-a-custom-flavor-on-ghcr.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     },
@@ -1204,11 +1206,11 @@
       "translations": {
         "fr": {
           "file": "labs/fr/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
-          "status": "current"
+          "status": "stale"
         },
         "es": {
           "file": "labs/es/level-3-advanced-usages/3-9-capstone-the-legacy-service-on-the-platform.md",
-          "status": "current"
+          "status": "stale"
         }
       }
     }
@@ -1372,6 +1374,9 @@
       ]
     },
     "runner_options": {
+      "--always-approve-repo": [
+        "lab-2-8"
+      ],
       "--approve-repo": [
         "lab-2-8"
       ],
@@ -1416,6 +1421,9 @@
       "--prerun": [
         "lab-1-3",
         "lab-2-2"
+      ],
+      "--revoke-repo": [
+        "lab-2-8"
       ],
       "--setup-ci": [
         "lab-3-2"

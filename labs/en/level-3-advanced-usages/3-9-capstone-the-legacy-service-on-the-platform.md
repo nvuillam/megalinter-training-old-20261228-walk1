@@ -81,6 +81,9 @@ shared configuration, required checks everywhere, your own rule, your own image,
 rollout. In your own repositories, start with Level 1, tune with Level 2, and take from Level 3 only what
 you need.
 
+Your machine still trusts the practice repository: open a terminal in your Patchwork clone, and run the
+approval command of Lab 2.8 with `--revoke-repo`.
+
 ## If it goes wrong
 
 - **The flavor lacks a linter reviewer-stats needs**: add it to `megalinter-custom-flavor.yml`, wait for

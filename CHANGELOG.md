@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Lab 2.8** uses the new `--always-approve-repo` of native mode, so that the hooks do not ask for your approval
+  again after each lab, and says when to prefer `--approve-repo`. The last lab of Level 3 says how to remove it
+- **Lab 3.1**: once the repository is always approved, your machine applies the shared configuration too
+- **Lab 3.6** uses the `beta` image of your flavor: `latest` only comes from a released MegaLinter
+- Labs 2.2 and 2.13 say that `--native-setup` replaces the list of native linters, and Lab 3.5 what a
+  post-command can read
 - **The course is reorganized around your agentic delivery process**, and most labs have a new number:
     - **Level 1, Embed MegaLinter in your delivery**: CI, native mode, and instructions that make every agent
       check its own work

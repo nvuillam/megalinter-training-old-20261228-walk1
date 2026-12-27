@@ -7,7 +7,7 @@ lab: 8
 lang: en
 depends_on:
   variables: [NATIVE_LINTERS]
-  runner_options: [--install-hooks, --approve-repo, --native]
+  runner_options: [--install-hooks, --approve-repo, --always-approve-repo, --revoke-repo, --native]
   skills: [megalinter-setup#native-mode]
   linters: [BASH_SHELLCHECK]
   reporters: []
@@ -56,9 +56,9 @@ Goal: MegaLinter on each commit and each push of your clone, and a team that kno
 
 Two hooks, for two moments:
 
-| Hook         | What it checks                                                              |
-|:-------------|:----------------------------------------------------------------------------|
-| `pre-commit` | The files of the commit, with `NATIVE_LINTERS`. The fixes join the commit   |
+| Hook         | What it checks                                                                |
+|:-------------|:------------------------------------------------------------------------------|
+| `pre-commit` | The files of the commit, with `NATIVE_LINTERS`. The fixes join the commit     |
 | `pre-push`   | The whole repository, with every linter of `NATIVE_LINTERS`. Nothing is fixed |
 
 Git never installs a hook from a repository you clone, for your safety: each teammate runs the command
@@ -93,6 +93,9 @@ Goal: every linter of `NATIVE_LINTERS` runs in your hooks.
    `PYTHON_PYLINT_PRE_COMMANDS` runs only with pylint, which stays in CI. If you see a `pip install` after
    `PRE_COMMANDS` alone, answer `N`: it would change the packages of your machine. Ask your agent to attach
    it to the linter that needs it.
+3. The next labs change the configuration many times, and each change would ask you again. This repository is
+   your own fork, where only you and your agent push: run the same command with `--always-approve-repo`
+   instead of `--approve-repo`, read the warning, then type `always`.
 
 #### Why
 
@@ -100,8 +103,15 @@ A hook runs by itself, also when you check out the branch of someone else. Some 
 repository, such as `eslint.config.js` or a pylint plugin: until you approve it, the hooks skip those
 linters and say so.
 
-This decision is yours, so the agent can not take it: the command only answers in a terminal. When the
-configuration changes, MegaLinter asks you to look at it and approve it again.
+This decision is yours, so the agent can not take it: the command only answers in a terminal.
+
+| Option                  | When the configuration changes                                   | Use it for                                      |
+|:------------------------|:-----------------------------------------------------------------|:------------------------------------------------|
+| `--approve-repo`        | You read the change, and approve again                           | A repository you share with a team              |
+| `--always-approve-repo` | Nothing is asked: any future commit can run code on your machine | A repository where only you push, like this one |
+
+With `--approve-repo`, a change that can not run anything, such as a comment, a timeout or an error threshold,
+keeps the approval. `--revoke-repo` removes both: run it when you finish the course.
 
 #### You should now see
 
@@ -169,11 +179,11 @@ The MegaLinter comment of the pull request **(9)**, then the README on `main`.
 
 - **The hook says a linter is not installed**: a hook never installs anything. Ask your agent to install the
   hooks again, which installs the missing linters
-- **The hook says the repository must be approved again**: the MegaLinter configuration, or a file that can
-  load code, changed, as in most of the next labs. Read the change, then do step 2 again and tell your agent.
-  Until then, those linters still run in CI
-- **Your agent is suspicious of a message asking to run `--approve-repo`**: it comes from the hook, and it is
-  right not to run it. The command is for you
+- **The hook says that linters were skipped, because the repository is not approved with its current
+  configuration**: you approved it with `--approve-repo`, and the MegaLinter configuration, or a file that can
+  load code, changed. Read the change, then do step 2 again and tell your agent. Until then, those linters
+  still run in CI
+- **Your agent wants to approve the repository itself**: it can not, and it must not. The command is for you
 - **A hook already exists**: MegaLinter does not replace it. Tell your agent whether to keep it
 - **A linter fails on your machine and passes in CI**, such as ty that can not find `requests`, or ESLint
   that can not load the packages `eslint.config.js` requires: the Docker image has them, your machine
@@ -193,3 +203,4 @@ npx -y github:oxsecurity/megalinter-training check --lab 2.8
 
 - [Git hooks of native mode](https://megalinter.io/beta/install-native/#git-hooks)
 - [Security of the hooks](https://megalinter.io/beta/install-native/#security-of-the-hooks)
+- [Always approve a repository](https://megalinter.io/beta/install-native/#always-approve-a-repository), and what you accept with it
