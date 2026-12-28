@@ -32,6 +32,7 @@
     "pyyaml",
     "pythonpath",
     "Ravi",
+    "sarif",
     "shellcheck",
     "shfmt",
     "shopt",
