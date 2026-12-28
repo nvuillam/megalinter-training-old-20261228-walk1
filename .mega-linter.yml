@@ -104,3 +104,6 @@ SPELL_CSPELL_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/
 COPYPASTE_JSCPD_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/skills/)'
 MARKDOWN_MARKDOWNLINT_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/skills/)'
 MARKDOWN_MARKDOWN_TABLE_FORMATTER_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/skills/)'
+
+# Faster: no linter holds the CI for more than 3 minutes
+LINTER_TIMEOUT_SECONDS: 180
