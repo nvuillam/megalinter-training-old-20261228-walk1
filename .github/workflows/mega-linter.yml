@@ -103,10 +103,10 @@ jobs:
       # MegaLinter
       - name: MegaLinter
 
-        # You can override MegaLinter flavor used to have faster performances
-        # More info at https://megalinter.io/latest/flavors/
-        # unpinned-uses: the repository follows the MegaLinter beta on purpose (MEGALINTER_VERSION), a commit would freeze it
-        uses: oxsecurity/megalinter@beta # zizmor: ignore[unpinned-uses]
+        # Patchwork's custom flavor: only the linters Patchwork uses. To add or remove one, edit and rebuild
+        # https://github.com/nvuillam/megalinter-custom-flavor-patchwork
+        # The beta tag follows MEGALINTER_VERSION of .mega-linter.yml
+        uses: docker://ghcr.io/nvuillam/megalinter-custom-flavor-patchwork/megalinter-custom-flavor:beta
 
         id: ml
 
