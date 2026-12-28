@@ -1,0 +1,17 @@
+---
+# Proposes each week the new versions of the GitHub Actions used by the workflows. MegaLinter is not one of them: it
+# follows the beta, that has no version to update
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Leave a new release some days to be withdrawn if it is broken or compromised
+    cooldown:
+      default-days: 7
+    # One pull request for all the actions of the week
+    groups:
+      github-actions:
+        patterns:
+          - "*"
