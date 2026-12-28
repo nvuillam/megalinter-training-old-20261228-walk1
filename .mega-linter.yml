@@ -8,7 +8,8 @@
 EXTENDS:
   - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
 
-# MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
+# MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents. The version is also in the
+# shared settings, but mega-linter-runner does not follow EXTENDS: without it here, it would use "latest"
 MEGALINTER_FLAVOR: all
 MEGALINTER_VERSION: beta
 
