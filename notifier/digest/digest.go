@@ -9,8 +9,9 @@ type Message struct {
 	Pulls    []string
 }
 
+// Render writes the text of the digest: a greeting, then one line per waiting pull request.
 func Render(m Message) string {
-	text := fmt.Sprintf("Hello %s, %d pull requests wait for you:\n", m.Reviewer, m.Pulls)
+	text := fmt.Sprintf("Hello %s, %d pull requests wait for you:\n", m.Reviewer, len(m.Pulls))
 	for _, pull := range m.Pulls {
 		text += "- " + pull + "\n"
 	}
