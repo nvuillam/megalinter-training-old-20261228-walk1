@@ -103,8 +103,7 @@ jobs:
 
         # You can override MegaLinter flavor used to have faster performances
         # More info at https://megalinter.io/latest/flavors/
-        # unpinned-uses: the repository follows the MegaLinter beta on purpose (MEGALINTER_VERSION), a commit would freeze it
-        uses: oxsecurity/megalinter@beta # zizmor: ignore[unpinned-uses]
+        uses: oxsecurity/megalinter@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10.2.0
 
         id: ml
 
