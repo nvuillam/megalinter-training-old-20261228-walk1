@@ -10,6 +10,7 @@
     "certifi",
     "devskim",
     "docstrings",
+    "esac",
     "eventbridge",
     "hackathon",
     "healthcheck",

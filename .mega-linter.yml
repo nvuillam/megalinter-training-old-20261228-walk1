@@ -87,6 +87,25 @@ PYTHON_MYPY_PRE_COMMANDS:
     cwd: workspace
     continue_if_failed: false
 
+# One-line summary of the run. It counts the log of each linter, newer than the marker written when the run starts:
+# the report folder keeps the logs of earlier runs
+PRE_COMMANDS:
+  - command: ": > megalinter-reports/.run-start"
+    cwd: workspace
+POST_COMMANDS:
+  - command: |
+      passed=0 warned=0 failed=0
+      for log in megalinter-reports/linters_logs/*.log; do
+        [[ $log -nt megalinter-reports/.run-start ]] || continue
+        case $log in
+          *-SUCCESS.log) passed=$((passed + 1)) ;;
+          *-WARNING.log) warned=$((warned + 1)) ;;
+          *-ERROR.log) failed=$((failed + 1)) ;;
+        esac
+      done
+      echo "MegaLinter summary: $passed linters passed, $warned with warnings, $failed failed"
+    cwd: workspace
+
 # The MegaLinter skills and sub-agents are copies of oxsecurity/megalinter (see skills-lock.json): their spelling,
 # duplication and Markdown style are not ours to fix. The other linters, security scanners included, still read them.
 # The hashes of skills-lock.json are excluded from devskim in .devskim.json
