@@ -1,0 +1,30 @@
+"""Reads the open pull requests from the code host.
+
+Written by Aiko on the hackathon night.
+"""
+
+import os
+import random
+
+import requests
+
+API_URL = "https://api.github.com"
+
+
+def open_pull_requests(repo):
+    """Return the open pull requests of the repository.
+
+    Needs the PATCHWORK_API_KEY environment variable.
+    """
+    headers = {"Authorization": "Bearer " + os.environ["PATCHWORK_API_KEY"]}
+    response = requests.get(
+        f"{API_URL}/repos/{repo}/pulls?state=open", headers=headers, timeout=10
+    )
+    return response.json()
+
+
+def pick_backup_reviewer(reviewers):
+    """Return any of the reviewers."""
+    # Spreads the load: any reviewer will do when the scored ones are busy.
+    # B311 does not apply: this picks a backup reviewer, it is not security.
+    return random.choice(reviewers)  # nosec B311

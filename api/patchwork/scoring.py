@@ -2,6 +2,7 @@
 
 
 def suggest_reviewers(pulls: list, author: str, count: int = 3) -> list[str]:
+    """Return up to count reviewers, the most frequent first, never the author."""
     if count < 0:
         raise ValueError("count must be zero or more")
     scores: dict[str, int] = {}
@@ -13,4 +14,5 @@ def suggest_reviewers(pulls: list, author: str, count: int = 3) -> list[str]:
 
 
 def review_label(count: int) -> str:
+    """Text shown next to a number of reviews."""
     return f"Reviews: {count}"

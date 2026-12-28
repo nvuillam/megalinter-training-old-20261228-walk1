@@ -1,0 +1,7 @@
+---
+# Where Patchwork posts its daily digest. Added by Tomás for the demo.
+digest:
+  enabled: true
+  hour: 9
+  # The address holds a password: it comes from the environment, see the README
+  webhook: ${PATCHWORK_WEBHOOK_URL}

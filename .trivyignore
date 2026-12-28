@@ -1,2 +1,9 @@
 # False positive: no HEALTHCHECK in api/Dockerfile. The app is a command that prints and exits, not a server
 DS-0026
+
+# Image tag "latest" in kubernetes/deployment.yaml: the demo cluster runs the newest hackathon build on purpose, until
+# Patchwork has a release pipeline
+KSV-0013
+
+# Registry of kubernetes/deployment.yaml: Patchwork images are published to ghcr.io
+KSV-0125
