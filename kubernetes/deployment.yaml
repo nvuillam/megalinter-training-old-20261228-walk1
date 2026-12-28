@@ -36,10 +36,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        # KSV-0013, DS200005: the demo cluster runs the newest hackathon build on purpose, until Patchwork has a release
-        # pipeline. KSV-0125: Patchwork images are published to ghcr.io
-        # trivy:ignore:KSV-0013
-        # trivy:ignore:KSV-0125
+        # DS200005: the demo cluster runs the newest hackathon build on purpose, until Patchwork has a release pipeline
         - name: api
           image: ghcr.io/patchwork/api:latest # DevSkim: ignore DS200005
           ports:
