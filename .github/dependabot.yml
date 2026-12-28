@@ -1,5 +1,6 @@
 ---
-# Proposes each week the new versions of the GitHub Actions used by the workflows, MegaLinter included
+# Proposes each week the new versions of the GitHub Actions used by the workflows. MegaLinter is not one of them: it
+# follows the beta, that has no version to update
 version: 2
 updates:
   - package-ecosystem: github-actions
