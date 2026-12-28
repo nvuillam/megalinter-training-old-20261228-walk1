@@ -3,7 +3,6 @@
 # See all available variables at https://megalinter.io/latest/config-file/ and in
 # linters documentation
 ---
-EXTENDS: https://raw.githubusercontent.com/nvuillam/megalinter-training/main/.github/mega-linter-fast.yml
 # MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
 MEGALINTER_FLAVOR: all
 MEGALINTER_VERSION: beta
@@ -106,8 +105,5 @@ COPYPASTE_JSCPD_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agen
 MARKDOWN_MARKDOWNLINT_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/skills/)'
 MARKDOWN_MARKDOWN_TABLE_FORMATTER_FILTER_REGEX_EXCLUDE: '(\.claude/skills/|\.claude/agents/|\.agents/skills/)'
 
-
 # Faster: no linter holds the CI for more than 3 minutes
 LINTER_TIMEOUT_SECONDS: 180
-# Faster: a lighter ruff configuration for the CI
-PYTHON_RUFF_CONFIG_FILE: .ruff-ci.toml
