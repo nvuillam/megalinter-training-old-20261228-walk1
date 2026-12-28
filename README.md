@@ -16,6 +16,18 @@ should review each of them. It won the internal 48-hour hackathon.
 - `db/`: the database schema
 - `config/`: the settings and the list of reviewers
 
+## Secrets
+
+Patchwork reads its secrets from environment variables. Never write their values in the repository.
+
+| Variable                | Used for                                                             |
+|-------------------------|----------------------------------------------------------------------|
+| `PATCHWORK_API_KEY`     | Reading the open pull requests (`api/patchwork/github_client.py`)    |
+| `PATCHWORK_WEBHOOK_URL` | Daily digest address, password included (`config/notifications.yml`) |
+
+No code of this repository sends the digest yet: the program that does must replace `${PATCHWORK_WEBHOOK_URL}` with the
+value of the variable.
+
 ## Run it
 
 ```sh

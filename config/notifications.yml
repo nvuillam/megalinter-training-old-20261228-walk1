@@ -3,4 +3,5 @@
 digest:
   enabled: true
   hour: 9
-  webhook: https://patchwork:Hk7mQ2xR9vL4tB8n@hooks.patchwork.test/digest
+  # The address holds a password: it comes from the environment, see the README
+  webhook: ${PATCHWORK_WEBHOOK_URL}
