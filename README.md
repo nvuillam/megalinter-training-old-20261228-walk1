@@ -42,4 +42,27 @@ cd api && python -m patchwork.app octo/demo 5
 
 The API will receive the repository name and return the suggested reviewers.
 
+## Check your code before you push
+
+[MegaLinter](https://megalinter.io/latest/install-native/) git hooks check your code on this machine, without Docker.
+You need Node.js and [uv](https://docs.astral.sh/uv/), and Git Bash on Windows.
+
+Each teammate runs these commands once, from the root of the repository:
+
+```sh
+npx mega-linter-runner@beta --install-linters
+npx mega-linter-runner@beta --install-hooks pre-commit pre-push
+npx mega-linter-runner@beta --approve-repo
+```
+
+The last command allows the hooks to run the linters able to execute code of the repository, and the commands listed in
+`.mega-linter.yml`. Read what it shows before you answer, in an interactive terminal. It asks again when the
+configuration changes. Until you approve, the hooks skip those linters and name them after `Not run:`.
+
+- On commit, the hook checks the staged files. On push, it checks the whole repository
+- The hooks run the `NATIVE_LINTERS` of `.mega-linter.yml` only: CI runs the others too
+- The hooks **fix files** when they can, and block the commit or the push when errors remain. Review the fixes, stage
+  and commit them
+- To remove the hooks: `npx mega-linter-runner@beta --uninstall-hooks`
+
 The design notes are in the [hackathon wiki](https://github.com/oxsecurity/patchwork-hackathon-notes/wiki).
