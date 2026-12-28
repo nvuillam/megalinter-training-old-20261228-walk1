@@ -68,8 +68,7 @@ jobs:
           # artipacked: the step that pushes the applied fixes needs the git credentials
           persist-credentials: true # zizmor: ignore[artipacked]
 
-          # If you use VALIDATE_ALL_CODEBASE = true, you can remove this line to
-          # improve performance
+          # Full history, needed to list the files changed compared to main
           fetch-depth: 0
 
       # Do not apply fixes when the last commit of the branch contains
@@ -112,19 +111,13 @@ jobs:
         # All available variables are described in documentation
         # https://megalinter.io/latest/config-file/
         env:
-          # Validates all source when push on main, else just the git diff with
-          # main. Override with true if you always want to lint all sources
-          #
-          # To validate the entire codebase, set to:
-          # VALIDATE_ALL_CODEBASE: true
-          #
-          # To validate only diff with main, set to:
-          # VALIDATE_ALL_CODEBASE: >-
-          #   ${{
-          #     github.event_name == 'push' &&
-          #     github.ref == 'refs/heads/main'
-          #   }}
-          VALIDATE_ALL_CODEBASE: true
+          # Validates all sources on push to main, else (pull requests and pushes
+          # on other branches) only the files changed compared to main
+          VALIDATE_ALL_CODEBASE: >-
+            ${{
+              github.event_name == 'push' &&
+              github.ref == 'refs/heads/main'
+            }}
 
           # Disable LLM Advisor for bot PRs (dependabot, renovate, etc.)
           LLM_ADVISOR_ENABLED: >-
