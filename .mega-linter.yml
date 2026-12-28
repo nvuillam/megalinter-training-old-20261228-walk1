@@ -35,7 +35,7 @@ SHOW_ELAPSED_TIME: true
 
 # Generated (web/dist) and vendored (web/vendor) code that we do not maintain. No linter reads it, security scanners
 # included
-FILTER_REGEX_EXCLUDE: '(web/dist/|web/vendor/)'
+FILTER_REGEX_EXCLUDE: "(web/dist/|web/vendor/)"
 
 # Uncomment if you want MegaLinter to detect errors but not block CI to pass
 # DISABLE_ERRORS: true
@@ -71,15 +71,25 @@ NATIVE_LINTERS:
 # pyrightconfig.json: "patchwork.scoring could not be resolved" is a false positive, the tests run with api/ on the
 # Python path. The reason is here because JSON_JSONLINT refuses comments
 
-# Accepted lint debt: today's errors pass, one more fails. Lower each threshold as errors are fixed, remove it at 0
-BASH_SHELLCHECK_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 today: cp -r portability in deploy.sh
-COPYPASTE_JSCPD_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 today: drafts.ts copies the fetch code of api.ts
-DOCKERFILE_HADOLINT_DISABLE_ERRORS_IF_LESS_THAN: 4 # 3 today: apt version pinning, apt and pip caches
-PYTHON_FLAKE8_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 today: a long line and == None
-PYTHON_PYLINT_DISABLE_ERRORS_IF_LESS_THAN: 15 # 14 today: mostly missing docstrings
-PYTHON_RUFF_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 today: == None
-SPELL_CSPELL_DISABLE_ERRORS_IF_LESS_THAN: 3 # 2 today: typos in README.md
-TYPESCRIPT_ES_DISABLE_ERRORS_IF_LESS_THAN: 2 # 1 today: unused refreshSeconds in main.ts
+# .jscpd.json ignores dependencies (node_modules, .venv), git internals, caches and jscpd's own report: none of it is our
+# code. It ignores .github because the MegaLinter workflow, a generated template, repeats the conditions of its steps.
+# .devskim.json ignores git internals, the reports of MegaLinter and the hashes of skills-lock.json (not secrets)
+
+# MegaLinter does not install the project's dependencies: pylint, pyright and ty need them to resolve the imports of
+# yaml and requests. Not the versions of api/requirements.txt: these commands only serve the analysis
+PYTHON_PYLINT_PRE_COMMANDS:
+  - command: pip install pyyaml requests
+    venv: pylint
+    continue_if_failed: false
+# pyright is a Node.js linter without a virtual environment of its own: it reads the default Python
+PYTHON_PYRIGHT_PRE_COMMANDS:
+  - command: pip install pyyaml requests
+    continue_if_failed: false
+PYTHON_TY_PRE_COMMANDS:
+  - command: pip install pyyaml requests
+    venv: ty
+    continue_if_failed: false
+
 # lychee checks external websites: its result changes without any code change, it reports without blocking
 DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE

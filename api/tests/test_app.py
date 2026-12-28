@@ -1,3 +1,5 @@
+"""Tests of the command and of the request handler."""
+
 import json
 import runpy
 import sys
@@ -6,6 +8,7 @@ from patchwork import app
 
 
 def test_missing_repository_prints_the_usage(monkeypatch):
+    """Without a repository, the command explains how to call it."""
     monkeypatch.setattr(sys, "argv", ["patchwork.app"])
     monkeypatch.delitem(sys.modules, "patchwork.app", raising=False)
     message = ""

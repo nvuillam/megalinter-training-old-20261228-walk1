@@ -3,6 +3,6 @@
 set -euo pipefail
 TARGET="${1:?Usage: deploy.sh <server folder>}"
 cd /opt/patchwork
-cp -r build/* "$TARGET"
+cp -R build/* "$TARGET"
 rm -rf "${TARGET:?}"/cache/*
 echo "Deployed to $TARGET"
