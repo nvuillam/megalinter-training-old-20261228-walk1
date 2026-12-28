@@ -10,6 +10,14 @@ export function render(repo: string): void {
                 return item
             }))
         }
+    }).catch((error: unknown) => {
+        console.error(error)
+        const list = document.getElementById("pulls")
+        if (list) {
+            const item = document.createElement("li")
+            item.textContent = "The pull requests could not be loaded. Reload the page to try again."
+            list.replaceChildren(item)
+        }
     })
 }
 
