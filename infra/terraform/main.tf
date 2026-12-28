@@ -96,7 +96,10 @@ resource "aws_s3_bucket_lifecycle_configuration" "web" {
 }
 
 # Access logs of the web bucket
+# AWS-0089: a log bucket that logs itself creates a loop
+#trivy:ignore:AWS-0089
 resource "aws_s3_bucket" "logs" {
+  #checkov:skip=CKV_AWS_145:S3 can not deliver access logs to a bucket encrypted with a KMS key
   #checkov:skip=CKV_AWS_144:Replication needs a second region, which the demo does not have
   bucket = "patchwork-web-demo-logs"
 }
@@ -118,7 +121,8 @@ resource "aws_s3_bucket_versioning" "logs" {
   }
 }
 
-# S3 can not deliver access logs to a bucket encrypted with a KMS key
+# AWS-0132: S3 can not deliver access logs to a bucket encrypted with a KMS key
+#trivy:ignore:AWS-0132
 resource "aws_s3_bucket_server_side_encryption_configuration" "logs" {
   bucket = aws_s3_bucket.logs.id
 
