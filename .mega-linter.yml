@@ -3,7 +3,7 @@
 # See all available variables at https://megalinter.io/latest/config-file/ and in
 # linters documentation
 ---
-# Settings shared by every Patchwork repository (disabled linters, fixes, reporters, timeout, plugins). A key set in
+# Settings shared by every Patchwork repository (disabled linters, fixes, reporters, timeout). A key set in
 # this file replaces the shared one
 EXTENDS:
   - https://raw.githubusercontent.com/nvuillam/megalinter-training-config/main/mega-linter-base.yml
